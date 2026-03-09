@@ -1,0 +1,30 @@
+{
+  "name": "tic-tac-toe",
+  "version": "1.0.0",
+  "description": "A modern Tic Tac Toe game with AI difficulty levels",
+  "main": "game.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 3000",
+    "demo": "bash demo.sh"
+  },
+  "keywords": [
+    "tic-tac-toe",
+    "game",
+    "javascript",
+    "html",
+    "css",
+    "ai",
+    "minimax"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/tic-tac-toe.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/tic-tac-toe/issues"
+  },
+  "homepage": "https://github.com/yourusername/tic-tac-toe#readme"
+}

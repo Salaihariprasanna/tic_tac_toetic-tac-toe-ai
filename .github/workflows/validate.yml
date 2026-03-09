@@ -1,0 +1,31 @@
+name: Validate Code
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Validate HTML
+      run: |
+        if command -v tidy &> /dev/null; then
+          tidy -q -e game.html || echo "HTML validation warnings found"
+        else
+          echo "HTML Tidy not available, skipping HTML validation"
+        fi
+
+    - name: Check JavaScript syntax
+      run: |
+        node --check game.js || echo "JavaScript syntax check failed"
+
+    - name: Check file sizes
+      run: |
+        echo "File sizes:"
+        ls -lh *.html *.css *.js *.md

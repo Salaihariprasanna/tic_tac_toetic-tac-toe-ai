@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A modern Tic Tac Toe game with AI difficulty levels - Play against friends or challenge the computer!">
+<meta name="keywords" content="tic tac toe, game, javascript, html, css, ai, minimax">
+<meta name="author" content="Your Name">
+<title>Tic Tac Toe - Play the Classic Game Online</title>
+<link rel="stylesheet" href="game.css">
+<link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭕</text></svg>">
+</head>
+<body>
+<div class="container">
+  <h1>Tic Tac Toe</h1>
+  <div class="mode-buttons">
+    <button id="human-vs-human-btn" class="mode-btn">Human vs Human</button>
+    <button id="human-vs-computer-btn" class="mode-btn">Human vs Computer</button>
+  </div>
+  <div class="player-input hidden" id="human-mode">
+    <label for="player1-human">Player 1 Name:</label>
+    <input type="text" id="player1-human" placeholder="Enter Player 1's Name">
+    <label for="player2-human">Player 2 Name:</label>
+    <input type="text" id="player2-human" placeholder="Enter Player 2's Name">
+    <button id="start-btn-human" class="start-btn">Start Game</button>
+  </div>
+  <div class="player-input hidden" id="computer-mode">
+    <label for="player1-computer">Player 1 Name:</label>
+    <input type="text" id="player1-computer" placeholder="Enter Your Name">
+    <label for="difficulty">Computer Difficulty:</label>
+    <select id="difficulty">
+      <option value="easy">Easy</option>
+      <option value="medium" selected>Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+    <button id="start-btn-computer" class="start-btn">Start Game</button>
+  </div>
+  <div id="game" class="hidden">
+    <div id="current-player"></div>
+    <div class="score-board">
+      <div class="score-item">
+        <span class="score-label">Wins:</span>
+        <span id="wins-count" class="score-value">0</span>
+      </div>
+      <div class="score-item">
+        <span class="score-label">Losses:</span>
+        <span id="losses-count" class="score-value">0</span>
+      </div>
+      <div class="score-item">
+        <span class="score-label">Draws:</span>
+        <span id="draws-count" class="score-value">0</span>
+      </div>
+    </div>
+    <div class="board">
+      <div class="cell" data-cell-index="0" tabindex="0"></div>
+      <div class="cell" data-cell-index="1" tabindex="0"></div>
+      <div class="cell" data-cell-index="2" tabindex="0"></div>
+      <div class="cell" data-cell-index="3" tabindex="0"></div>
+      <div class="cell" data-cell-index="4" tabindex="0"></div>
+      <div class="cell" data-cell-index="5" tabindex="0"></div>
+      <div class="cell" data-cell-index="6" tabindex="0"></div>
+      <div class="cell" data-cell-index="7" tabindex="0"></div>
+      <div class="cell" data-cell-index="8" tabindex="0"></div>
+    </div>
+    <div class="game-controls">
+      <button id="restart-btn" class="restart-btn">New Game</button>
+      <button id="reset-scores-btn" class="reset-btn">Reset Scores</button>
+    </div>
+    <p id="winner-message" class="winner-message"></p>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
